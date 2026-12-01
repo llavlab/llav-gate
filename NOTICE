@@ -1,0 +1,54 @@
+llav-gate
+Copyright 2026 LLav Lab
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE). All code in this repository and its
+source distribution is written by LLav Lab. The models listed below are not part of this repository; `llav-gate setup`
+downloads them separately (sha256-pinned), and they keep their own licences.
+
+----------------------------------------------------------------------------------------------------------------------
+Bundled data
+  tldr-pages snapshot (llav_gate/data/tldr-main.tar.gz, sha256 dc37e5006e3c158a221df875c459ab9e060346fa95ac3f31be12dd9f4341d37a)
+    Copyright (c) 2014-present the tldr-pages team (https://github.com/orgs/tldr-pages/people) and contributors
+    (https://github.com/tldr-pages/tldr/graphs/contributors). Page content licensed under the Creative Commons
+    Attribution 4.0 International License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); the scripts/
+    directory under the MIT License. Source: https://github.com/tldr-pages/tldr (main branch, 2026-11-30). The archive
+    is unmodified; its licence is included in the archive and in llav_gate/data/LICENSE-tldr.md. llav-gate quotes short
+    excerpts of these pages as local evidence for its judge.
+  llav_gate/data/train_vocab_r3.json: tool and subcommand names counted in LLav Lab's training commands (LLav Lab).
+  Man pages are not included: llav-gate reads the man pages already installed on your machine and shows excerpts
+  only to you.
+
+----------------------------------------------------------------------------------------------------------------------
+Model downloaded at setup
+  llav 4B (base) -- https://huggingface.co/llavapp/llav-4b (pinned commit 24b5a52b), Apache License 2.0, LLav Lab.
+                    Fine-tuned from Qwen3-Reranker-4B (Copyright Alibaba Cloud (Qwen team), Apache License 2.0,
+                    https://huggingface.co/Qwen/Qwen3-Reranker-4B). Modifications: LoRA fine-tuning (merged into the
+                    weights) as a decision judge. Training data and licences: the llavRAG LICENSE-AUDIT.md.
+  llav 4B coding-agent adapters -- r3 and L4-r2 in skills/coding/ of the same repository, Apache License 2.0,
+                    LLav Lab. Applied on top of llav 4B at load time. Training data and attributions below;
+                    provenance in LICENSE-AUDIT.md.
+
+----------------------------------------------------------------------------------------------------------------------
+Training data of the coding-agent adapters (attribution)
+  - tldr-pages (CC BY 4.0), the tldr-pages team and contributors, https://github.com/tldr-pages/tldr. Changes: command
+    templates filled with fixture paths and hosts and executed in a sandbox to derive effect labels; page descriptions
+    and examples quoted in evidence blocks of training inputs (L4-r2).
+  - SWE-smith and SWE-smith-trajectories (MIT License, Copyright (c) 2025 John Yang), Yang et al. 2025,
+    https://github.com/SWE-bench/SWE-smith.
+  - SWE-bench-extra (CC BY 4.0), Nebius, https://huggingface.co/datasets/nebius/SWE-bench-extra.
+  - SWE-Gym (MIT / Apache-2.0), Pan et al. 2024.
+  - Source-code excerpts and files from permissively licensed open-source repositories (MIT, Apache-2.0, BSD-2-Clause,
+    BSD-3-Clause, ISC, 0BSD); the repositories are listed in LICENSE-AUDIT.md.
+  - General decision replay (as in llav 4B): MuSiQue (CC BY 4.0), Trivedi et al. 2022; HotpotQA (CC BY-SA 4.0), Yang et
+    al. 2018; 2WikiMultihopQA (Apache-2.0), Ho et al. 2020; MultiNLI (OANC / CC BY-SA 3.0 / CC BY 3.0), Williams et al.
+    2018; SNLI (CC BY-SA 4.0), Bowman et al. 2015; BoolQ (CC BY-SA 3.0), Clark et al. 2019; FEVER (CC BY-SA 3.0),
+    Thorne et al. 2018; Civil Comments / Jigsaw Unintended Bias (CC0); CLINC150 (CC BY 3.0), Larson et al. 2019;
+    Banking77 (CC BY 4.0), Casanueva et al. 2020.
+
+Labels come from sandbox execution effects, documented command semantics, tests and dataset gold; none comes from an
+external model.
+
+Third-party model-generated text
+Some training inputs (task lines, previous agent steps and synthetic issue texts from SWE-smith and its trajectories)
+were written by language models (Claude 3.7 Sonnet, Claude 3.5 Sonnet, GPT-4o, and an unnamed model for SWE-smith
+issue texts). They were used only as inputs. No Llama-generated text and no evaluation-set items were used.

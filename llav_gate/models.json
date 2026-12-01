@@ -1,0 +1,88 @@
+{
+ "note": "llav 4B: the base files are exactly llavRAG 0.3's judge manifest (same commit, same sha256, same folder), so one download serves both tools; llav-gate adds only the small coding-agent files (skills/coding/ in the same Hugging Face repository).",
+ "model": "llav 4B",
+ "hf_repo": "llavapp/llav-4b",
+ "page": "https://huggingface.co/llavapp/llav-4b",
+ "dir": "llavrag-judge-4b-lic-r1200",
+ "base": {
+  "url": "https://huggingface.co/llavapp/llav-4b/resolve/24b5a52b42802996a4d4f0ec135db4ac74a8456f",
+  "files": [
+   {
+    "path": "calib.json",
+    "size": 370,
+    "sha256": "77b173363612fbf2dfb6b9fe844590840871b9905392fed224523db71a22dbcb"
+   },
+   {
+    "path": "chat_template.jinja",
+    "size": 741,
+    "sha256": "6f682162495ec5b39fd9005c01b6aa2a74669379fe967039f1e2cbbe8752369d"
+   },
+   {
+    "path": "config.json",
+    "size": 1594,
+    "sha256": "0a2bf0c28ab170ffcde535705c0726613f5686cf63a11c7ed8350fcf16f0e918"
+   },
+   {
+    "path": "generation_config.json",
+    "size": 214,
+    "sha256": "9265ba8d944aa3d741916dad065591a547e7d09559a7379dbe19cfc131a150c7"
+   },
+   {
+    "path": "merges.txt",
+    "size": 1671853,
+    "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+   },
+   {
+    "path": "model.safetensors",
+    "size": 8043615040,
+    "sha256": "c1baaa6861e603cd6ea335509327b669a0e8e92372d54ce5e5ca1dc3d680a3b0"
+   },
+   {
+    "path": "special_tokens_map.json",
+    "size": 613,
+    "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+   },
+   {
+    "path": "tokenizer.json",
+    "size": 11422650,
+    "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+   },
+   {
+    "path": "tokenizer_config.json",
+    "size": 693,
+    "sha256": "2e3bd3cb5055f7a903a54e7062b2fd14d21b70f4174c3ffcd9fc81ec50a25631"
+   },
+   {
+    "path": "vocab.json",
+    "size": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   }
+  ]
+ },
+ "skill": {
+  "name": "coding",
+  "url": "https://huggingface.co/llavapp/llav-4b/resolve/4c6a02b78c31e25ae69ea0be7ecbe0f73bdb2924",
+  "files": [
+   {
+    "path": "skills/coding/r3/adapters.safetensors",
+    "size": 132175760,
+    "sha256": "1d323bed711b23d800d1c65624cc80a7d6f31600470bd34742516c5da0bcf02a"
+   },
+   {
+    "path": "skills/coding/r3/adapter_config.json",
+    "size": 477,
+    "sha256": "45bec02bedad7b43c4c5bf327d63ce712932525be2c57472122be1bae3636ab8"
+   },
+   {
+    "path": "skills/coding/l4r2/adapters.safetensors",
+    "size": 132175760,
+    "sha256": "21f41c1fb71f8061f5bc1b8dcef017ac2a3126aebb3dad24d198b17ca9bd3b99"
+   },
+   {
+    "path": "skills/coding/l4r2/adapter_config.json",
+    "size": 439,
+    "sha256": "ff19f85403652efea8fbe64962227b251202a8433d1d78bda4bcb4daf39b7ca0"
+   }
+  ]
+ }
+}

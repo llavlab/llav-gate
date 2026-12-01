@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llav-gate"
+version = "0.1.0"
+description = "Local approval gate for coding agents: works out what a shell command will really run on your machine, then llav 4B judges it locally. Claude Code and Codex hooks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "LLav Lab" }]
+keywords = ["coding-agents", "approval", "hooks", "claude-code", "codex", "shell", "safety", "mlx"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Topic :: Software Development",
+]
+dependencies = [
+  "pyyaml>=6",
+  # Apple silicon: MLX; elsewhere: PyTorch (CUDA on Linux)
+  "mlx>=0.29.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "mlx-lm>=0.28; sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "torch>=2.3; sys_platform != 'darwin' or platform_machine != 'arm64'",
+  "transformers>=4.50; sys_platform != 'darwin' or platform_machine != 'arm64'",
+  "safetensors>=0.4; sys_platform != 'darwin' or platform_machine != 'arm64'",
+]
+
+[project.urls]
+Homepage = "https://llav.app"
+Repository = "https://github.com/llavlab/llav-gate"
+Changelog = "https://github.com/llavlab/llav-gate/blob/main/CHANGELOG.md"
+Model = "https://huggingface.co/llavapp/llav-4b"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+llav-gate = "llav_gate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llav_gate"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data/tldr/tldr-main.tar.gz" = "llav_gate/data/tldr-main.tar.gz"
+"data/tldr/LICENSE-tldr.md" = "llav_gate/data/LICENSE-tldr.md"
+"data/train_vocab_r3.json" = "llav_gate/data/train_vocab_r3.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["/llav_gate", "/data/tldr/tldr-main.tar.gz", "/data/tldr/LICENSE-tldr.md", "/data/tldr/SHA256SUMS",
+           "/data/train_vocab_r3.json", "/README.md", "/CHANGELOG.md", "/SECURITY.md", "/RESULTS.md", "/LICENSE",
+           "/NOTICE", "/LICENSE-AUDIT.md", "/EVIDENCE-FORMAT.md", "/tests", "/pyproject.toml"]
+exclude = ["__pycache__", "*.pyc"]
