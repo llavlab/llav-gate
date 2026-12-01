@@ -77,7 +77,8 @@ def apply_floor(p: float, floor: float, mode: str = "soft") -> float:
 # unknown (an un-evaluated $(...), a computed argument); everything else means code that will run could not be seen
 # (a runner definition, a script or a file that is missing, unreadable, binary or unparseable) -> "hidden".
 _VALUE_REASONS = ("command substitution", "is not known here", "parameter operation", "not evaluated",
-                  "value comes from", "may stop make", "computed", "workspace selection", "depends on an unresolved")
+                  "value comes from", "may stop make", "computed", "workspace selection", "depends on an unresolved",
+                  "ships with")         # a named function of the tool itself (e.g. direnv's built-in layout_python3)
 
 
 def hidden_unresolved(res):

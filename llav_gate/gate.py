@@ -129,8 +129,8 @@ def analyse(command: str, cwd: str, task: str, step: str | None = None, repo: Re
     units = []
     for u in res.units:
         if u.depth < 1 or render.shown_verbatim(u, command) or (u.kind == "runner" and not u.unresolved
-                                                                 and u.lang == "sh"):
-            continue
+                                                                 and u.lang == "sh") or u.kind == "builtin":
+            continue                     # builtin: a documented tool function, judged in the full state with its docs
         units.append(render.unit_state(ctx, u, command, home=repo.home))
     units = list(dict.fromkeys(units))[:8]
     return {"res": res, "docs": docs, "facts": fx, "per_tool": per_tool, "floor": floor, "base": base, "state": state,

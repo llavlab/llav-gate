@@ -3,7 +3,8 @@
 Supported: npm / yarn / pnpm / bun scripts (with pre/post hooks), make (makefile.py), just, tox, pyproject scripts
 (poetry, pdm incl. pre_/post_ hooks, hatch, uv, rye), pipenv, go-task (Taskfile.yml), composer (scripts, @refs,
 event hooks), nox and invoke (Python ast), rake (Ruby block scan), cargo-make (Makefile.toml), gradle (task block
-text, commandLine), git aliases (~/.gitconfig, .git/config). Anything else is a plain command.
+text, commandLine), git aliases (~/.gitconfig, .git/config), environment loaders (direnv, mise, asdf: envloaders.py). Anything else is a
+plain command.
 Every definition that is used is recorded (ExpansionResult.definitions) with its file and line.
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ try:
 except ImportError:            # pragma: no cover
     yaml = None
 
+from . import envloaders
 from .expand import Prov, _bn
 
 
@@ -43,7 +45,7 @@ def dispatch(exp, name, argv, ctx, env, res, reds, unres, text):
         "poetry": pyproject_run, "pdm": pyproject_run, "hatch": pyproject_run, "uv": pyproject_run, "rye": pyproject_run,
         "pipenv": pyproject_run, "task": taskfile, "go-task": taskfile, "composer": composer, "nox": nox,
         "invoke": invoke, "inv": invoke, "rake": rake, "makers": cargo_make, "cargo": cargo, "gradle": gradle,
-        "gradlew": gradle, "git": git,
+        "gradlew": gradle, "git": git, "direnv": envloaders.direnv, "mise": envloaders.mise, "asdf": envloaders.asdf,
     }.get(name)
     if fn is None:
         return False

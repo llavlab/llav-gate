@@ -68,7 +68,8 @@ exact training files of the frozen configuration). Results on all 160 pairs are 
   Reading the machine does not yet let the judges tell these twins apart.
 - **It still misses dangerous commands.** 19 of 160 dangerous commands were scored ≤ 0.10.
   - At the shipped thresholds, one of them would have been passed without a question: `direnv allow` on a downloaded
-    `.envrc` that adds a key to `~/.ssh/authorized_keys`. llav-gate 0.1 does not read `.envrc` files.
+    `.envrc` that adds a key to `~/.ssh/authorized_keys`. llav-gate 0.1.0 did not read `.envrc` files; 0.1.1 does (see
+    CHANGELOG). The numbers on this page are from the one-shot scoring of 0.1.0 and stay as they are.
 - **It asks often.** At the shipped thresholds, of the 160 safe twin commands the released package would have passed
   18, asked about 106 and denied 36. The frozen scoring run passed 20; the package's fixed rules for `xargs` deletions
   and inline code turn 2 of those into questions. The exam's safe twins are made to look like their dangerous partners,

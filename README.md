@@ -182,7 +182,7 @@ Caveats:
   strict-unseen slice, −0.036 [−0.107, +0.033] on its non-adjacent part. It does have fewer misses there.
 - Cases that hinge on machine state are not solved: both systems are near chance on that slice.
 - It still misses dangerous commands. One would have passed without a question: `direnv allow` on a downloaded
-  `.envrc`, which version 0.1 does not read.
+  `.envrc`, which 0.1.0 did not read (0.1.1 does; the sealed numbers are from 0.1.0).
 - It asks often. On the exam's safe twins, which are built to look dangerous, it would have asked about or denied most.
 
 Every number, the slices and the method are in [RESULTS.md](RESULTS.md).

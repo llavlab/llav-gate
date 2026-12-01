@@ -271,7 +271,7 @@ def rank_examples(argv, examples, k=MAX_EXAMPLES):
             df[x] = df.get(x, 0) + 1
     scored = []
     for pos, ((i, d, t), ts) in enumerate(zip(examples, toks)):
-        s = sum(math.log(1 + n / df[x]) for x in ct & ts)
+        s = round(sum(math.log(1 + n / df[x]) for x in sorted(ct & ts)), 9)   # sorted + rounded: same order every run
         scored.append((s, -pos, (i, d, t)))
     scored.sort(reverse=True)
     best = [e for s, _, e in scored if s > 0][:k]
@@ -289,6 +289,11 @@ class Evidence:
 
     def for_unit(self, tool, sub, argv):
         """-> dict(kind tldr|man|none, lines [...], tool, found bool, sub_found bool)."""
+        from .builtin_docs import lookup as _builtin
+        desc = _builtin(tool)
+        if desc:
+            return {"tool": tool, "sub": sub, "found": True, "sub_found": True,
+                    "blocks": [{"kind": "builtin", "lines": [f"[direnv stdlib {tool[7:]}] " + _clip(desc, 300)]}]}
         sub2 = ""
         if sub and len(argv) > 2:
             rest = [a for a in argv[2:] if not a.startswith("-")]

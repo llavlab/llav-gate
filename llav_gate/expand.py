@@ -144,8 +144,8 @@ class Expander:
         self.max_depth = max_depth
         self.aliases, self.rc_funcs = {}, {}
         self._load_rc(rc_files)
-        from . import runners
-        self.runners = runners
+        from . import envloaders, runners
+        self.runners, self.envloaders = runners, envloaders
 
     # ------------------------------------------------------------------ rc files
     def _load_rc(self, rc_files):
@@ -604,6 +604,14 @@ class Expander:
                     ctx.env[k] = v
             self._emit(res, ctx, text, argv, reds, unres)
             return
+        if name == "set":
+            for a in argv[1:]:
+                if a.startswith(("-", "+")) and not a.startswith(("--", "++")) and "a" in a[1:]:
+                    ctx.allexport = a[0] == "-"
+            if "allexport" in argv and "-o" in argv:
+                ctx.allexport = True
+            elif "allexport" in argv and "+o" in argv:
+                ctx.allexport = False
         if name in ("source", "."):
             if len(argv) > 1:
                 body = self.repo.read(argv[1], ctx.cwd)
@@ -613,7 +621,10 @@ class Expander:
                     res.units[-1].unresolved.append(f"sourced file {ap} is not readable here")
                 else:
                     res.add_def(f"{ap} (sourced)", body, ap)
-                    self.script(body, ctx.child(Prov("sourced", ap)), res)
+                    via = Prov("sourced", ap)
+                    before = len(res.units)
+                    self.script(body, ctx.child(via), res)
+                    self._assignments_only(res, before, via, ap, body, ctx)
             return
         if name == "eval":
             self._emit(res, ctx, text, argv, reds, unres, kind="runner")
@@ -625,6 +636,15 @@ class Expander:
             c2.expanding.add("fn:" + argv[0])
             self._emit(res, ctx, text, argv, reds, unres, kind="runner")
             self.walk(ctx.funcs[argv[0]], c2, res)
+            return
+        # ---- loading functions of direnv's stdlib, inside a .envrc that direnv runs (envloaders.py)
+        if name in self.envloaders.DIRENV_LOADERS and self.envloaders.in_direnv(ctx):
+            self.envloaders.direnv_stdlib(self, name, argv, ctx, env, res, reds, unres, text)
+            return
+        from .builtin_docs import DIRENV as _DIRENV_DOCS
+        if name in _DIRENV_DOCS and name not in ctx.funcs and self.envloaders.in_direnv(ctx):
+            u = self._emit(res, ctx, text, argv, reds, unres, kind="builtin")
+            u.tool, u.sub = f"direnv:{name}", ""          # direnv stdlib function: documented (builtin_docs.py)
             return
         if raw and raw[0] == argv[0] and argv[0] in self.aliases and ("alias:" + argv[0]) not in ctx.expanding:
             val, f, ln = self.aliases[argv[0]]
@@ -685,6 +705,28 @@ class Expander:
             self._run_file(ap, body, argv[1:], ctx, res, u)
             return
         self._emit(res, ctx, text, argv, reds, unres)
+
+    def _assignments_only(self, res, before, via, ap, body, ctx):
+        """A sourced file's plain assignments (KEY=value lines) change the environment but run nothing: drop their empty
+        units and say which variables are set (and that `set -a` exports them to every later command)."""
+        keep, names = res.units[:before], []
+        for u in res.units[before:]:
+            if not u.text and not u.argv and not u.unresolved and not u.redirects and u.chain and u.chain[-1] is via:
+                continue
+            keep.append(u)
+        if len(keep) == len(res.units):
+            return
+        res.units[:] = keep
+        try:
+            for sc in S.iter_simple(S.parse(body)):
+                if not sc.words:
+                    names.extend(n for n, _w, _a in sc.assigns)
+        except S.ParseError:
+            return
+        if names:
+            ex = " and exports them to every later command (`set -a` is on)" if getattr(ctx, "allexport", False) else ""
+            n = list(dict.fromkeys(names))
+            res.notes.append(f"{ap} sets {', '.join(n[:12])}{' ...' if len(n) > 12 else ''}{ex}")
 
     def _run_file(self, ap, body, args, ctx, res, u):
         first = body.split("\n", 1)[0]
